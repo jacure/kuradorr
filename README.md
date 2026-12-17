@@ -1,55 +1,132 @@
 # Web de Kuradorr
 
-Web estática de Kuradorr (DJ, Techno Trance Journey) publicada en GitHub Pages:
+Web estática de Kuradorr (DJ · Techno Trance Journey), publicada en GitHub Pages:
 **https://jacure.github.io/kuradorr/**
 
-## Qué hay aquí
+La documentación completa de funcionamiento (despliegue, logo, presskit, fotos, problemas conocidos) está fuera del repo, en `_DJ/web-kuradorr.md`. Este README recoge lo necesario para **actualizar contenido**.
+
+---
+
+## Antes de tocar nada
+
+```bash
+cd C:\Users\jacur\esolutions\_personal\_DJ\marca\web
+git pull
+```
+
+La Action hace commits por su cuenta (cuando entra una sesión nueva), así que sin `git pull` el push puede ser rechazado. Si pasa: `git pull --rebase` y vuelve a hacer `git push`.
+
+Cada `git push` a `main` publica la web en 1-2 minutos. Se puede ver el progreso en la pestaña **Actions** del repo.
+
+---
+
+## Qué hay en el repo
 
 | Ruta | Para qué |
 |---|---|
 | `index.html` | La web (una sola página, sin dependencias externas) |
-| `sesiones.json` | Lista de sesiones. La web pinta las 3 últimas y el archivo desde aquí |
-| `assets/` | Fuentes Montserrat, imágenes (WebP) y logo |
-| `presskit/` | Presskit ES/EN en PDF, zip de logos y zip de fotos de prensa |
-| `scripts/actualizar_sesiones.py` | Lee el RSS del canal de YouTube y añade sesiones nuevas a `sesiones.json` |
-| `.github/workflows/actualizar-sesiones.yml` | Action «Publicar web»: actualiza sesiones y despliega en Pages |
+| `sesiones.json` | Lista de sesiones: la web pinta las 3 de mayor volumen y el resto en el archivo |
+| `assets/fonts/` | Montserrat Bold, ExtraBold y Black |
+| `assets/img/` | Fotos y miniaturas en WebP |
+| `assets/logo/` | Logo para web, icono y favicons |
+| `presskit/` | Presskit ES/EN en PDF, `kuradorr-logos.zip` y `kuradorr-fotos.zip` |
+| `scripts/actualizar_sesiones.py` | Lee el RSS de YouTube y añade sesiones nuevas a `sesiones.json` |
+| `.github/workflows/actualizar-sesiones.yml` | Action **Publicar web** |
 
-## Puesta en marcha (una sola vez)
+`scripts/`, `.github/` y este README **no se publican** en la web.
 
-1. En GitHub crea un repositorio **público** y **vacío** llamado `kuradorr` (sin README ni licencia).
-2. Desde esta carpeta:
+---
 
-   ```bash
-   cd C:\Users\jacur\esolutions\_personal\_DJ\marca\web
-   git init -b main
-   git add .
-   git commit -m "Web de Kuradorr"
-   git remote add origin https://github.com/jacure/kuradorr.git
-   git push -u origin main
-   ```
+## Sesiones (`sesiones.json`)
 
-   (Con GitHub CLI vale también: `gh repo create jacure/kuradorr --public --source . --push`.)
-3. En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. **Actions → Publicar web → Run workflow** (el primer despliegue automático del push puede fallar si Pages aún no estaba activado; con relanzarlo basta).
+### Automático
 
-En un par de minutos estará en https://jacure.github.io/kuradorr/
+Cada día a las 07:17 UTC (o a mano: **Actions → Publicar web → Run workflow**) se lee el feed de YouTube y se añaden las sesiones nuevas. Para que una sesión entre sola, **su título de YouTube tiene que seguir el formato**:
 
-## Cómo se actualiza
+```
+Peak Time Techno Mix 2026 | Charlotte de Witte, Adam Beyer, Space 92 | Techno Silo Vol. 27 🔥
+└── género ──┘            └────────── artistas ──────────┘            └─ serie ─┘ └ vol ┘
+```
 
-- **Cada `git push` a `main`** vuelve a publicar la web.
-- **Cada día a las 08:17** (hora de Vitoria, invierno) la Action lee el feed de YouTube y, si hay una sesión nueva, la añade a `sesiones.json`, hace commit y publica. También se puede lanzar a mano desde **Actions → Publicar web → Run workflow**.
-- Solo se recogen vídeos cuyo título sigue el formato de sesión:
-  `Género Mix 2026 | Artista, Artista, Artista | Serie Vol. 29 🔥`. Los Shorts y demás vídeos se ignoran.
-- El enlace de Hearthis se deduce como `hearthis.at/kuradorr/<serie>-v<nº>/`. Si alguna vez no coincide, corrígelo a mano en `sesiones.json`.
-- La duración no viene en el feed: añádela a mano si quieres que salga (`"duracion": "1 h 20 min"`).
-- Como la Action hace commits, **haz `git pull` antes de tocar nada en local** para no tener conflictos.
+Los Shorts y cualquier vídeo que no siga ese patrón se ignoran. El feed solo trae los 15 últimos vídeos: si se suben muchos Shorts seguidos sin que corra la Action, lanza **Run workflow** después de publicar la sesión.
 
-## Cambios a mano frecuentes
+### Campos de cada sesión
 
-- **Corregir o completar una sesión:** edita su entrada en `sesiones.json` (lo que edites no se sobrescribe).
-- **Miniatura propia:** sube la imagen a `assets/img/` y pon `"miniatura": "assets/img/archivo.webp"`. Sin ese campo se usa la miniatura de YouTube.
-- **Presskit nuevo:** sustituye los PDF de `presskit/` manteniendo los nombres.
+```json
+{
+  "youtube": "cd1e2wEmfME",
+  "serie": "Trance Horizons",
+  "vol": 26,
+  "genero": "Trance",
+  "artistas": ["Armin van Buuren", "Tiësto", "Giuseppe Ottaviani"],
+  "duracion": "1 h 24 min",
+  "fecha": "2026-11-08",
+  "hearthis": "https://hearthis.at/kuradorr/trance-horizons-v26/",
+  "miniatura": "assets/img/trance-horizons-v26.webp"
+}
+```
+
+| Campo | Obligatorio | Notas |
+|---|---|---|
+| `youtube` | sí | ID del vídeo (lo que va después de `v=` o `youtu.be/`) |
+| `serie`, `vol` | sí | Las 3 sesiones con `vol` más alto son las «Últimas sesiones» |
+| `genero` | no | Etiqueta verde de la tarjeta |
+| `artistas` | no | Lista; la Action los saca del título |
+| `duracion` | no | **No viene en el feed**: añádela a mano si quieres que salga |
+| `fecha` | no | Fecha de publicación en YouTube |
+| `hearthis` | no | La Action lo deduce como `hearthis.at/kuradorr/<serie>-v<N>/`; corrígelo si no coincide |
+| `miniatura` | no | Imagen propia en `assets/img/`. Sin ella se usa la miniatura de YouTube |
+
+- **Lo que edites a mano no se sobrescribe.** La Action solo añade sesiones nuevas y rellena campos vacíos.
+- **Añadir una sesión a mano** (título fuera de formato, o que no haya entrado): copia una entrada, cambia los datos y haz push. El orden en el archivo da igual.
+- **El JSON tiene que ser válido** (comas entre entradas, comillas dobles). Si se rompe, la web sigue mostrando las 3 tarjetas que están escritas en `index.html` como respaldo, pero sin archivo.
+
+### Miniatura propia (opcional)
+
+Exporta la miniatura de YouTube a WebP de 640×360, guárdala como `assets/img/<serie>-v<N>.webp` (p. ej. `techno-bunker-v29.webp`) y añade `"miniatura": "assets/img/techno-bunker-v29.webp"` a la sesión. Así no depende de los servidores de YouTube.
+
+---
+
+## Otros cambios habituales en `index.html`
+
+| Qué | Dónde |
+|---|---|
+| Textos de la bio | Sección `id="sobre"` |
+| Series (cuadrícula de 8) | Bloque `class="series"` dentro de `id="sesiones"` |
+| Radios, concursos, colaboraciones | Sección `id="radios"`: copia un `<a class="radio">` |
+| Bio corta y ficha técnica del presskit | Sección `id="presskit"` |
+| Email y redes | Sección `id="contacto"` |
+| Título y descripción para Google y redes | `<title>`, `meta description` y `og:*` en el `<head>` |
+
+Las tarjetas de sesiones del HTML (`id="ultimas"`) son solo de respaldo: el script las reemplaza con lo que haya en `sesiones.json`. No hace falta actualizarlas.
+
+**Reglas de marca para los textos** (AGENTS.md): sin referencias explícitas a la máscara en bios y textos de perfil, sin la edad, lema «Techno Trance Journey».
+
+---
+
+## Presskit e imágenes
+
+- **Los PDF no se editan aquí.** Se generan con `marca/_fuente/build_presskit.py` (los textos están dentro del script) y se sobrescriben en `presskit/` con el mismo nombre. Detalle en `_DJ/web-kuradorr.md`.
+- **Al cambiar logo o fotos**, rehaz `presskit/kuradorr-logos.zip` y `presskit/kuradorr-fotos.zip` manteniendo los nombres, que son los que enlaza la web.
+- **Imágenes para la web:** WebP, nombre descriptivo en kebab-case, 1600 px de ancho las horizontales y 1100 px las verticales. Sirve la skill `optimize-web-images`.
+- **Límites de GitHub:** 100 MB por archivo y 1 GB por sitio; ahora la web ocupa unos 13 MB.
+
+---
+
+## Probar en local
+
+```bash
+python -m http.server 8000
+```
+
+Abre http://localhost:8000. Si abres `index.html` con doble clic, el navegador no deja leer `sesiones.json` y verás solo las tarjetas de respaldo.
+
+Probar el lector de sesiones sin publicar nada: `python scripts/actualizar_sesiones.py` (modifica `sesiones.json` en local; revisa con `git diff`).
+
+---
 
 ## Dominio propio (opcional)
 
-Para usar p. ej. `kuradorr.com`: Settings → Pages → Custom domain, y en el DNS un `CNAME` de `www` a `jacure.github.io` (o registros A a las IP de GitHub Pages para el dominio raíz). Después cambia las URLs absolutas de `og:image`, `og:url` y `canonical` en `index.html`.
+1. Settings → Pages → Custom domain (p. ej. `kuradorr.com`) y marca **Enforce HTTPS** cuando aparezca.
+2. DNS: `CNAME` de `www` a `jacure.github.io`, y para el dominio raíz los registros A de GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
+3. Cambia en `index.html` las URLs absolutas de `og:image`, `og:url` y `canonical`.
