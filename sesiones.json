@@ -1,0 +1,81 @@
+{
+  "_info": "Sesiones completas de Kuradorr. La web muestra las 3 primeras como 'Últimas sesiones' y el resto en el archivo. La Action diaria añade las nuevas desde YouTube; puedes editar a mano cualquier campo. 'miniatura' es opcional: si falta, se usa la de YouTube.",
+  "sesiones": [
+    {
+      "youtube": "ymvsB9Ik6ZI",
+      "serie": "Psytrance Badlands",
+      "vol": 28,
+      "genero": "Psytrance",
+      "artistas": [
+        "Charlotte de Witte",
+        "Avalon & GMS",
+        "Vini Vici"
+      ],
+      "duracion": "1 h 19 min",
+      "hearthis": "https://hearthis.at/kuradorr/psytrance-badlands-v28/",
+      "miniatura": "assets/img/psytrance-badlands-v28.webp"
+    },
+    {
+      "youtube": "czQk6VQPQHU",
+      "serie": "Techno Silo",
+      "vol": 27,
+      "genero": "Peak Time Techno",
+      "artistas": [
+        "Charlotte de Witte",
+        "Adam Beyer",
+        "Space 92"
+      ],
+      "duracion": "1 h 19 min",
+      "hearthis": "https://hearthis.at/kuradorr/techno-silo-v27/",
+      "miniatura": "assets/img/techno-silo-v27.webp"
+    },
+    {
+      "youtube": "cd1e2wEmfME",
+      "serie": "Trance Horizons",
+      "vol": 26,
+      "genero": "Trance",
+      "artistas": [
+        "Armin van Buuren",
+        "Tiësto",
+        "Giuseppe Ottaviani"
+      ],
+      "duracion": "1 h 24 min",
+      "fecha": "2026-11-08",
+      "hearthis": "https://hearthis.at/kuradorr/trance-horizons-v26/",
+      "miniatura": "assets/img/trance-horizons-v26.webp"
+    },
+    {
+      "youtube": "PUz4_D-XzHw",
+      "serie": "Hard Dance",
+      "vol": 25,
+      "genero": "Halloween Techno",
+      "artistas": [],
+      "fecha": "2026-10-25",
+      "hearthis": "https://hearthis.at/kuradorr/hard-dance-v25/"
+    },
+    {
+      "youtube": "WAb7amn4BGs",
+      "serie": "Techno Voices",
+      "vol": 24,
+      "genero": "Melodic Techno",
+      "artistas": [],
+      "hearthis": "https://hearthis.at/kuradorr/techno-voices-v24/"
+    },
+    {
+      "youtube": "tSdScydjFWw",
+      "serie": "Techno Eden",
+      "vol": 23,
+      "genero": "Techno",
+      "artistas": [],
+      "hearthis": "https://hearthis.at/kuradorr/techno-eden-v23/"
+    },
+    {
+      "youtube": "_XJNvw0Dn-4",
+      "serie": "Last Dance",
+      "vol": 22,
+      "genero": "",
+      "artistas": [],
+      "hearthis": "https://hearthis.at/kuradorr/last-dance-v22/"
+    }
+  ]
+}

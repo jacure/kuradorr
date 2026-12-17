@@ -1,0 +1,62 @@
+name: Publicar web
+
+# Se ejecuta en cada push a main, una vez al día (para recoger sesiones nuevas
+# de YouTube) y a mano desde la pestaña Actions → "Run workflow".
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 7 * * *"   # 07:17 UTC = 08:17 en Vitoria (invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para guardar sesiones.json
+  pages: write      # para publicar en GitHub Pages
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sesiones nuevas desde el RSS de YouTube
+        # si YouTube falla un día, se publica igualmente con lo que hay
+        continue-on-error: true
+        run: python scripts/actualizar_sesiones.py
+
+      - name: Guardar sesiones.json si ha cambiado
+        run: |
+          if git diff --quiet -- sesiones.json; then
+            echo "Sin cambios en sesiones.json"
+          else
+            git config user.name  "kuradorr-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sesiones.json
+            git commit -m "Sesiones: actualizado desde YouTube"
+            git push
+          fi
+
+      - name: Preparar la web (sin scripts ni archivos internos)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'scripts' \
+                --exclude 'README.md' --exclude '_site' ./ _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
