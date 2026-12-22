@@ -2,6 +2,21 @@
   "_info": "Sesiones completas de Kuradorr. La web muestra las 3 primeras como 'Últimas sesiones' y el resto en el archivo. La Action diaria añade las nuevas desde YouTube; puedes editar a mano cualquier campo. 'miniatura' es opcional: si falta, se usa la de YouTube.",
   "sesiones": [
     {
+      "youtube": "jCWS1bQ8RgM",
+      "serie": "Techno Trance Solstice",
+      "vol": 29,
+      "genero": "Techno Trance",
+      "artistas": [
+        "Armin van Buuren",
+        "Adam Beyer",
+        "Space 92"
+      ],
+      "duracion": "1 h 19 min",
+      "fecha": "2026-12-21",
+      "hearthis": "https://hearthis.at/kuradorr/techno-trance-solstice-v29/",
+      "miniatura": "assets/img/techno-trance-solstice-v29.webp"
+    },
+    {
       "youtube": "ymvsB9Ik6ZI",
       "serie": "Psytrance Badlands",
       "vol": 28,
