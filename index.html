@@ -41,7 +41,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav ul{display:flex;gap:26px;list-style:none}
 nav ul a{text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 nav ul a:hover{color:var(--green)}
-@media(max-width:720px){nav ul{gap:14px}nav ul li:nth-child(2){display:none}nav ul a{font-size:11px;letter-spacing:.1em}.brand span{display:none}}
+nav ul{align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:2px;color:var(--muted);font:700 12px Montserrat,sans-serif;letter-spacing:.1em;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.lang:hover,.lang:focus-visible{border-color:var(--green)}
+.lang .on{color:var(--green)}
+@media(max-width:720px){nav ul{gap:12px}.lang{padding:6px 7px;font-size:11px}nav ul li:nth-child(2){display:none}nav ul a{font-size:11px;letter-spacing:.04em;white-space:nowrap}.brand span{display:none}}
 
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;border:0;padding:0 0 12vh;
@@ -128,131 +132,132 @@ footer a{color:var(--muted)}
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo/kuradorr-icono-transparente.svg" alt="Kuradorr"><span>KURADORR</span></a>
   <ul>
-    <li><a href="#sesiones">Sesiones</a></li>
-    <li><a href="#radios">Trayectoria</a></li>
-    <li><a href="#presskit">Presskit</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#sesiones" data-en="Sessions">Sesiones</a></li>
+    <li><a href="#radios" data-en="Highlights">Trayectoria</a></li>
+    <li><a href="#presskit" data-en="Press kit">Presskit</a></li>
+    <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+    <li><button class="lang" id="lang" type="button"><span data-l="es">ES</span> / <span data-l="en">EN</span></button></li>
   </ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1>Kuradorr · DJ de Techno y Trance en Vitoria-Gasteiz</h1>
+  <h1 data-en="Kuradorr · Techno and Trance DJ in Vitoria-Gasteiz">Kuradorr · DJ de Techno y Trance en Vitoria-Gasteiz</h1>
   <img class="logo" src="assets/logo/kuradorr-logo-web.svg" alt="Kuradorr · Techno Trance Journey">
-  <p class="lead">DJ de Techno y Trance desde Vitoria-Gasteiz. Sets que suben de menos a más, del clásico de los 90 al peak time de hoy.</p>
+  <p class="lead" data-en="Techno and Trance DJ from Vitoria-Gasteiz, Basque Country. Sets that build steadily, from 90s classics to today&#x27;s peak time.">DJ de Techno y Trance desde Vitoria-Gasteiz. Sets que suben de menos a más, del clásico de los 90 al peak time de hoy.</p>
   <div class="btns">
-    <a class="btn solid" href="https://youtu.be/jCWS1bQ8RgM" target="_blank" rel="noopener">Escuchar el último set</a>
-    <a class="btn" href="#contacto">Contratación</a>
+    <a class="btn solid" href="https://youtu.be/jCWS1bQ8RgM" target="_blank" rel="noopener" data-en="Listen to the latest set">Escuchar el último set</a>
+    <a class="btn" href="#contacto" data-en="Bookings">Contratación</a>
   </div>
 </div></header>
 
 <section id="sobre"><div class="wrap about">
   <div>
-    <div class="eyebrow">Sobre Kuradorr</div>
-    <h2>Del dancefloor a la cabina</h2>
-    <p>Kuradorr es Juan, DJ en Vitoria-Gasteiz. Ha vivido la música electrónica toda la vida, primero en la pista y ahora detrás de los platos. Su base es el Techno y el Trance, del Melodic y el Peak Time al Psytrance, y su sello es fusionarlos con remember de los 90 y 2000, EDM y mashups propios. Esa versatilidad le permite adaptarse tanto a una noche de música electrónica como a una sala open format, leyendo la pista y llevando la energía hasta el pico.</p>
-    <p>Cada dos semanas publica una sesión completa, mezclada en directo en Rekordbox. Todas forman parte del mismo relato: un mundo después de la guerra en el que alguien recorre búnkers, silos, ciudades y estaciones orbitales recogiendo la música que guarda cada lugar, y la devuelve convertida en mezclas.</p>
+    <div class="eyebrow" data-en="About Kuradorr">Sobre Kuradorr</div>
+    <h2 data-en="From the dancefloor to the booth">Del dancefloor a la cabina</h2>
+    <p data-en="Kuradorr is Juan, a DJ from Vitoria-Gasteiz in the Basque Country. Electronic music has been part of his whole life, first on the dancefloor and now behind the decks. His core is Techno and Trance, from Melodic and Peak Time to Psytrance, and his signature is blending them with 90s and 2000s classics, EDM and his own mashups. That range lets him fit an electronic music night as well as an open-format club, reading the floor and taking the energy up to the peak.">Kuradorr es Juan, DJ en Vitoria-Gasteiz. Ha vivido la música electrónica toda la vida, primero en la pista y ahora detrás de los platos. Su base es el Techno y el Trance, del Melodic y el Peak Time al Psytrance, y su sello es fusionarlos con remember de los 90 y 2000, EDM y mashups propios. Esa versatilidad le permite adaptarse tanto a una noche de música electrónica como a una sala open format, leyendo la pista y llevando la energía hasta el pico.</p>
+    <p data-en="Every two weeks he releases a full session, mixed live in Rekordbox. They all belong to the same story: a world after the war, where someone travels through bunkers, silos, cities and orbital stations collecting the music each place has kept, and gives it back as mixes.">Cada dos semanas publica una sesión completa, mezclada en directo en Rekordbox. Todas forman parte del mismo relato: un mundo después de la guerra en el que alguien recorre búnkers, silos, ciudades y estaciones orbitales recogiendo la música que guarda cada lugar, y la devuelve convertida en mezclas.</p>
     <div class="genres">
       <span class="tag">Techno</span><span class="tag">Trance</span><span class="tag">Psytrance</span><span class="tag">Remember 90s &amp; 2000s</span><span class="tag">EDM · Big Room</span><span class="tag">Open format</span>
     </div>
   </div>
-  <img src="assets/img/kuradorr-juan-estudio.webp" alt="Kuradorr en su estudio con el controlador y Rekordbox" loading="lazy" width="1600" height="900">
+  <img src="assets/img/kuradorr-juan-estudio.webp" alt="Kuradorr en su estudio con el controlador y Rekordbox" data-en-alt="Kuradorr in his studio with his controller and Rekordbox" loading="lazy" width="1600" height="900">
 </div></section>
 
 <section id="sesiones"><div class="wrap">
-  <div class="eyebrow">Últimas sesiones</div>
-  <h2>Una sesión completa cada 2 semanas</h2>
+  <div class="eyebrow" data-en="Latest sessions">Últimas sesiones</div>
+  <h2 data-en="A full session every 2 weeks">Una sesión completa cada 2 semanas</h2>
   <div class="sets" id="ultimas">
     <a class="set" href="https://youtu.be/jCWS1bQ8RgM" target="_blank" rel="noopener">
       <div class="thumb" style="background-image:url(assets/img/techno-trance-solstice-v29.webp)"></div>
-      <div class="meta"><div class="k">Techno Trance · Vol. 29</div><h3>Techno Trance Solstice</h3><small>Con temas de Armin van Buuren, Adam Beyer, Space 92 · 1 h 19 min</small></div>
+      <div class="meta"><div class="k">Techno Trance · Vol. 29</div><h3>Techno Trance Solstice</h3><small data-en="Featuring tracks by Armin van Buuren, Adam Beyer, Space 92 · 1 h 19 min">Con temas de Armin van Buuren, Adam Beyer, Space 92 · 1 h 19 min</small></div>
     </a>
     <a class="set" href="https://youtu.be/ymvsB9Ik6ZI" target="_blank" rel="noopener">
       <div class="thumb" style="background-image:url(assets/img/psytrance-badlands-v28.webp)"></div>
-      <div class="meta"><div class="k">Psytrance · Vol. 28</div><h3>Psytrance Badlands</h3><small>Con temas de Charlotte de Witte, Avalon &amp; GMS, Vini Vici · 1 h 19 min</small></div>
+      <div class="meta"><div class="k">Psytrance · Vol. 28</div><h3>Psytrance Badlands</h3><small data-en="Featuring tracks by Charlotte de Witte, Avalon &amp; GMS, Vini Vici · 1 h 19 min">Con temas de Charlotte de Witte, Avalon &amp; GMS, Vini Vici · 1 h 19 min</small></div>
     </a>
     <a class="set" href="https://youtu.be/czQk6VQPQHU" target="_blank" rel="noopener">
       <div class="thumb" style="background-image:url(assets/img/techno-silo-v27.webp)"></div>
-      <div class="meta"><div class="k">Peak Time Techno · Vol. 27</div><h3>Techno Silo</h3><small>Con temas de Charlotte de Witte, Adam Beyer, Space 92 · 1 h 19 min</small></div>
+      <div class="meta"><div class="k">Peak Time Techno · Vol. 27</div><h3>Techno Silo</h3><small data-en="Featuring tracks by Charlotte de Witte, Adam Beyer, Space 92 · 1 h 19 min">Con temas de Charlotte de Witte, Adam Beyer, Space 92 · 1 h 19 min</small></div>
     </a>
   </div>
-  <p class="also">Todas las sesiones en <a href="https://youtube.com/@kuradorr" target="_blank" rel="noopener">YouTube</a>, y en audio para escuchar o descargar en <a href="https://hearthis.at/kuradorr" target="_blank" rel="noopener">Hearthis.at</a> y <a href="https://mixcloud.com/kuradorr" target="_blank" rel="noopener">Mixcloud</a>.</p>
-  <div class="archivo" id="archivo" hidden><h3>Archivo de sesiones</h3><ul></ul></div>
+  <p class="also" data-en="All sessions on &lt;a href=&quot;https://youtube.com/@kuradorr&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;YouTube&lt;/a&gt;, and as audio to stream or download on &lt;a href=&quot;https://hearthis.at/kuradorr&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Hearthis.at&lt;/a&gt; and &lt;a href=&quot;https://mixcloud.com/kuradorr&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Mixcloud&lt;/a&gt;.">Todas las sesiones en <a href="https://youtube.com/@kuradorr" target="_blank" rel="noopener">YouTube</a>, y en audio para escuchar o descargar en <a href="https://hearthis.at/kuradorr" target="_blank" rel="noopener">Hearthis.at</a> y <a href="https://mixcloud.com/kuradorr" target="_blank" rel="noopener">Mixcloud</a>.</p>
+  <div class="archivo" id="archivo" hidden><h3 data-en="Session archive">Archivo de sesiones</h3><ul></ul></div>
 
   <div class="series">
-    <div class="serie"><b>Techno Silo · Bunker</b><span>Peak time y dark techno</span></div>
-    <div class="serie"><b>Techno Voices</b><span>Melodic techno con peso vocal</span></div>
-    <div class="serie"><b>Techno Eden</b><span>Techno de viaje, en órbita</span></div>
-    <div class="serie"><b>Trance Horizons</b><span>Trance de viaje espacial</span></div>
-    <div class="serie"><b>Psytrance Badlands</b><span>Psytrance y peak time trance</span></div>
-    <div class="serie"><b>Remember</b><span>Clásicos del trance de los 90 y 2000</span></div>
-    <div class="serie"><b>Summer Dance</b><span>EDM, Big Room y Afro House</span></div>
-    <div class="serie"><b>Hard Dance</b><span>De techno a hard dance, 128 → 150 BPM</span></div>
+    <div class="serie"><b>Techno Silo · Bunker</b><span data-en="Peak time and dark techno">Peak time y dark techno</span></div>
+    <div class="serie"><b>Techno Voices</b><span data-en="Vocal-driven melodic techno">Melodic techno con peso vocal</span></div>
+    <div class="serie"><b>Techno Eden</b><span data-en="Techno for a journey in orbit">Techno de viaje, en órbita</span></div>
+    <div class="serie"><b>Trance Horizons</b><span data-en="Trance for space travel">Trance de viaje espacial</span></div>
+    <div class="serie"><b>Psytrance Badlands</b><span data-en="Psytrance and peak time trance">Psytrance y peak time trance</span></div>
+    <div class="serie"><b>Remember</b><span data-en="90s and 2000s trance classics">Clásicos del trance de los 90 y 2000</span></div>
+    <div class="serie"><b>Summer Dance</b><span data-en="EDM, Big Room and Afro House">EDM, Big Room y Afro House</span></div>
+    <div class="serie"><b>Hard Dance</b><span data-en="From techno to hard dance, 128 → 150 BPM">De techno a hard dance, 128 → 150 BPM</span></div>
   </div>
 </div></section>
 
 <section id="radios"><div class="wrap">
-  <div class="eyebrow">Trayectoria</div>
-  <h2>Radios, charts y concursos</h2>
+  <div class="eyebrow" data-en="Highlights">Trayectoria</div>
+  <h2 data-en="Radio, charts and contests">Radios, charts y concursos</h2>
   <div class="radios">
     <a class="radio" href="https://fabricofsounds.com/dj/kuradorr/" target="_blank" rel="noopener">
-      <b>Fabric of Sounds</b><p>Perfil de DJ y sets en la programación de Radio Fabric.</p><span class="go">Ver perfil →</span>
+      <b>Fabric of Sounds</b><p data-en="DJ profile and sets in Radio Fabric&#x27;s schedule.">Perfil de DJ y sets en la programación de Radio Fabric.</p><span class="go" data-en="View profile →">Ver perfil →</span>
     </a>
     <a class="radio" href="https://faderup.es/" target="_blank" rel="noopener">
-      <b>FADER UP</b><p>Radio online independiente de música electrónica.</p><span class="go">Escuchar →</span>
+      <b>FADER UP</b><p data-en="Independent online radio for electronic music.">Radio online independiente de música electrónica.</p><span class="go" data-en="Listen →">Escuchar →</span>
     </a>
     <a class="radio" href="https://at-dj.com/es/contest/contest-4/sets/Pk7m8YCB2wHesesE4sQ6" target="_blank" rel="noopener">
-      <b>AT-DJ Contest #4</b><p>4.º provisional con Psytrance Badlands en el concurso de sets de AT-DJ (diciembre 2026).</p><span class="go">Ver set →</span>
+      <b>AT-DJ Contest #4</b><p data-en="Currently 4th with Psytrance Badlands in AT-DJ&#x27;s set contest (December 2026).">4.º provisional con Psytrance Badlands en el concurso de sets de AT-DJ (diciembre 2026).</p><span class="go" data-en="View set →">Ver set →</span>
     </a>
     <a class="radio" href="https://at-dj.com/contest/at-dj-techno-contest-1" target="_blank" rel="noopener">
-      <b>AT-DJ Techno Contest #1</b><p>8.º puesto de 27 sets (septiembre 2026).</p><span class="go">Ver concurso →</span>
+      <b>AT-DJ Techno Contest #1</b><p data-en="8th out of 27 sets (September 2026).">8.º puesto de 27 sets (septiembre 2026).</p><span class="go" data-en="View contest →">Ver concurso →</span>
     </a>
     <a class="radio" href="https://hearthis.at/kuradorr/" target="_blank" rel="noopener">
-      <b>Charts de hearthis.at</b><p>N.º 4 y 8 en Psytrance y top 30 en Techno y EDM. Sus sets se escuchan en 43 países.</p><span class="go">Escuchar →</span>
+      <b data-en="hearthis.at charts">Charts de hearthis.at</b><p data-en="#4 and #8 in Psytrance, top 30 in Techno and EDM. His sets are played in 43 countries.">N.º 4 y 8 en Psytrance y top 30 en Techno y EDM. Sus sets se escuchan en 43 países.</p><span class="go" data-en="Listen →">Escuchar →</span>
     </a>
     <a class="radio" href="https://youtube.com/@kuradorr" target="_blank" rel="noopener">
-      <b>YouTube</b><p>Más de 55.000 visualizaciones y una sesión completa nueva cada quincena.</p><span class="go">Ver canal →</span>
+      <b>YouTube</b><p data-en="Over 55,000 views and a new full session every two weeks.">Más de 55.000 visualizaciones y una sesión completa nueva cada quincena.</p><span class="go" data-en="View channel →">Ver canal →</span>
     </a>
   </div>
 </div></section>
 
 <section id="presskit"><div class="wrap">
-  <div class="eyebrow">Presskit</div>
-  <h2>Para salas, promotores y radios</h2>
+  <div class="eyebrow" data-en="Press kit">Presskit</div>
+  <h2 data-en="For clubs, promoters and radio stations">Para salas, promotores y radios</h2>
   <div class="pk">
     <div style="display:grid;gap:20px;align-content:start">
       <div class="box">
-        <h3>Bio corta</h3>
-        <p id="bio-corta">Kuradorr es DJ de Techno y Trance en Vitoria-Gasteiz. Mezcla el sonido de hoy con remember de los 90 y 2000 y EDM. Encaja tanto en noches de género como en salas open format. Publica una sesión completa cada dos semanas, mezclada en directo en Rekordbox.</p>
-        <button class="copy" data-copy="bio-corta">Copiar bio</button>
+        <h3 data-en="Short bio">Bio corta</h3>
+        <p id="bio-corta" data-en="Kuradorr is a Techno and Trance DJ from Vitoria-Gasteiz, Basque Country. He blends today&#x27;s sound with 90s and 2000s classics and EDM. He fits genre nights and open-format clubs alike. He releases a full session every two weeks, mixed live in Rekordbox.">Kuradorr es DJ de Techno y Trance en Vitoria-Gasteiz. Mezcla el sonido de hoy con remember de los 90 y 2000 y EDM. Encaja tanto en noches de género como en salas open format. Publica una sesión completa cada dos semanas, mezclada en directo en Rekordbox.</p>
+        <button class="copy" data-copy="bio-corta" data-en="Copy bio">Copiar bio</button>
       </div>
       <div class="box">
-        <h3>Ficha técnica</h3>
+        <h3 data-en="Tech rider">Ficha técnica</h3>
         <dl class="tech">
-          <dt>Formato</dt><dd>Sets de Techno y Trance u open format</dd>
-          <dt>Duración</dt><dd>De 60 a 90 min y sesiones largas</dd>
-          <dt>Estilos</dt><dd>Techno, Trance, Psytrance, Remember y EDM</dd>
+          <dt data-en="Format">Formato</dt><dd data-en="Techno and Trance sets, or open format">Sets de Techno y Trance u open format</dd>
+          <dt data-en="Length">Duración</dt><dd data-en="60 to 90 min and extended sets">De 60 a 90 min y sesiones largas</dd>
+          <dt data-en="Styles">Estilos</dt><dd data-en="Techno, Trance, Psytrance, 90s &amp; 2000s classics and EDM">Techno, Trance, Psytrance, Remember y EDM</dd>
           <dt>Software</dt><dd>Rekordbox</dd>
-          <dt>En cabina</dt><dd>USB Rekordbox para CDJ / XDJ, o controlador propio</dd>
-          <dt>Directo</dt><dd>Fiestas privadas</dd>
-          <dt>Base</dt><dd>Vitoria-Gasteiz, Euskadi</dd>
+          <dt data-en="In the booth">En cabina</dt><dd data-en="Rekordbox USB for CDJ / XDJ, or own controller">USB Rekordbox para CDJ / XDJ, o controlador propio</dd>
+          <dt data-en="Live">Directo</dt><dd data-en="Private parties">Fiestas privadas</dd>
+          <dt data-en="Based in">Base</dt><dd data-en="Vitoria-Gasteiz, Basque Country">Vitoria-Gasteiz, Euskadi</dd>
         </dl>
       </div>
     </div>
     <div class="box">
-      <h3>Descargas</h3>
+      <h3 data-en="Downloads">Descargas</h3>
       <ul class="dl">
-        <li><a href="presskit/kuradorr-presskit-es.pdf" download>Presskit en español <span>PDF</span></a></li>
+        <li><a href="presskit/kuradorr-presskit-es.pdf" download data-en="Press kit in Spanish &lt;span&gt;PDF&lt;/span&gt;">Presskit en español <span>PDF</span></a></li>
         <li><a href="presskit/kuradorr-presskit-en.pdf" download>Press kit in English <span>PDF</span></a></li>
-        <li><a href="presskit/kuradorr-logos.zip" download>Logos e icono <span>SVG · PNG</span></a></li>
-        <li><a href="presskit/kuradorr-fotos.zip" download>Fotos de prensa <span>JPG</span></a></li>
+        <li><a href="presskit/kuradorr-logos.zip" download data-en="Logos and icon &lt;span&gt;SVG · PNG&lt;/span&gt;">Logos e icono <span>SVG · PNG</span></a></li>
+        <li><a href="presskit/kuradorr-fotos.zip" download data-en="Press photos &lt;span&gt;JPG&lt;/span&gt;">Fotos de prensa <span>JPG</span></a></li>
       </ul>
     </div>
   </div>
 </div></section>
 
 <section id="contacto" class="contact"><div class="wrap">
-  <div class="eyebrow">Contratación y contacto</div>
-  <h2>¿Lo quieres en tu cabina?</h2>
+  <div class="eyebrow" data-en="Bookings and contact">Contratación y contacto</div>
+  <h2 data-en="Want him in your booth?">¿Lo quieres en tu cabina?</h2>
   <a class="mail" href="mailto:kuradorrdj@gmail.com">kuradorrdj@gmail.com</a>
   <div class="social">
     <a href="https://youtube.com/@kuradorr" target="_blank" rel="noopener">YouTube</a>
@@ -267,13 +272,53 @@ footer a{color:var(--muted)}
 
 <footer><div class="wrap">
   <span>© 2026 Kuradorr · Techno Trance Journey · Vitoria-Gasteiz</span>
-  <span><a href="https://jacure.github.io/kuradorr-legal/#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="https://jacure.github.io/kuradorr-legal/#terminos" target="_blank" rel="noopener">Términos</a></span>
+  <span><a href="https://jacure.github.io/kuradorr-legal/#privacidad" target="_blank" rel="noopener" data-en="Privacy">Privacidad</a> · <a href="https://jacure.github.io/kuradorr-legal/#terminos" target="_blank" rel="noopener" data-en="Terms">Términos</a></span>
 </div></footer>
 
 <script>
+// Idioma: el español está en el HTML y el inglés en el atributo data-en de cada elemento.
+// Orden: ?lang=en|es en la URL > lo elegido antes > idioma del navegador.
+const META = {
+  es: {title: document.title, desc: document.querySelector('meta[name=description]').content},
+  en: {title: 'Kuradorr · Techno and Trance DJ in Vitoria-Gasteiz, Basque Country',
+       desc: 'Kuradorr, Techno, Trance and EDM DJ from Vitoria-Gasteiz, Basque Country. Full sessions every 2 weeks, mixed live in Rekordbox. Techno Trance Journey. Bookings: kuradorrdj@gmail.com'}
+};
+let lang = 'es', pintarSesiones = () => {};
+function ponIdioma(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = META[l].title;
+  document.querySelector('meta[name=description]').content = META[l].desc;
+  document.querySelectorAll('[data-en]').forEach(e => {
+    e._es ??= e.innerHTML;
+    e.innerHTML = l === 'en' ? e.dataset.en : e._es;
+  });
+  document.querySelectorAll('[data-en-alt]').forEach(e => {
+    e._es ??= e.alt;
+    e.alt = l === 'en' ? e.dataset.enAlt : e._es;
+  });
+  document.querySelectorAll('#lang [data-l]').forEach(e => e.classList.toggle('on', e.dataset.l === l));
+  document.getElementById('lang').setAttribute('aria-label', l === 'en' ? 'Cambiar a español' : 'Switch to English');
+  pintarSesiones();
+}
+document.getElementById('lang').addEventListener('click', () => {
+  const l = lang === 'en' ? 'es' : 'en';
+  try { localStorage.setItem('lang', l) } catch (e) {}
+  const u = new URL(location.href);
+  u.searchParams.set('lang', l);
+  try { history.replaceState(null, '', u) } catch (e) {}
+  ponIdioma(l);
+});
+{
+  let l = new URLSearchParams(location.search).get('lang');
+  if (l !== 'es' && l !== 'en') { try { l = localStorage.getItem('lang') } catch (e) {} }
+  if (l !== 'es' && l !== 'en') l = /^(es|eu|ca|gl)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  ponIdioma(l);
+}
+
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   const t=document.getElementById(b.dataset.copy).innerText;
-  const done=()=>{b.textContent='Copiada';setTimeout(()=>b.textContent='Copiar bio',1600)};
+  const done=()=>{b.textContent=lang==='en'?'Copied':'Copiada';setTimeout(()=>b.textContent=lang==='en'?b.dataset.en:b._es,1600)};
   try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}
 }));
 
@@ -285,13 +330,14 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   fetch('sesiones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     const ses = (d.sesiones || []).filter(s => s.youtube).sort((a, b) => (b.vol || 0) - (a.vol || 0));
     if (!ses.length) return;
+    pintarSesiones = () => {
     document.getElementById('ultimas').innerHTML = ses.slice(0, 3).map(s => `
       <a class="set" href="${yt(s.youtube)}" target="_blank" rel="noopener">
         <div class="thumb"><img src="${thumb(s)}" alt="${esc(s.serie)} Vol. ${esc(s.vol)}" loading="lazy"
           onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${encodeURIComponent(s.youtube)}/hqdefault.jpg'"></div>
-        <div class="meta"><div class="k">${esc(s.genero || 'Sesión')} · Vol. ${esc(s.vol)}</div>
+        <div class="meta"><div class="k">${esc(s.genero || (lang === 'en' ? 'Session' : 'Sesión'))} · Vol. ${esc(s.vol)}</div>
           <h3>${esc(s.serie)}</h3>
-          <small>${(s.artistas || []).length ? 'Con temas de ' : ''}${esc((s.artistas || []).join(', '))}${s.duracion ? ' · ' + esc(s.duracion) : ''}</small></div>
+          <small>${(s.artistas || []).length ? (lang === 'en' ? 'Featuring tracks by ' : 'Con temas de ') : ''}${esc((s.artistas || []).join(', '))}${s.duracion ? ' · ' + esc(s.duracion) : ''}</small></div>
       </a>`).join('');
     const resto = ses.slice(3);
     if (resto.length) {
@@ -300,6 +346,8 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
         <span><a href="${yt(s.youtube)}" target="_blank" rel="noopener">YouTube</a>${s.hearthis ? `<a href="${esc(s.hearthis)}" target="_blank" rel="noopener">Hearthis</a>` : ''}</span></li>`).join('');
       box.hidden = false;
     }
+    };
+    pintarSesiones();
   }).catch(() => {});
 }
 </script>

@@ -100,6 +100,16 @@ Exporta la miniatura de YouTube a WebP de 640×360, guárdala como `assets/img/<
 
 Las tarjetas de sesiones del HTML (`id="ultimas"`) son solo de respaldo: el script las reemplaza con lo que haya en `sesiones.json`. No hace falta actualizarlas.
 
+### Español e inglés
+
+El español está en el propio HTML y el inglés en el atributo `data-en` de la misma etiqueta. **Si cambias un texto en español, cambia también su `data-en`**, y si añades uno nuevo, ponle el suyo:
+
+```html
+<p data-en="8th out of 27 sets (September 2026).">8.º puesto de 27 sets (septiembre 2026).</p>
+```
+
+Dentro de `data-en`, las comillas dobles se escriben `&quot;`. El título y la descripción en inglés están en `META`, en el script. El idioma se decide así: `?lang=en` o `?lang=es` en la URL, después lo último elegido con el botón y, si no, el idioma del navegador (español para es, eu, ca y gl; inglés para el resto). Para enviar la web en inglés: https://jacure.github.io/kuradorr/?lang=en
+
 **Reglas de marca para los textos** (AGENTS.md): sin referencias explícitas a la máscara en bios y textos de perfil, sin la edad, lema «Techno Trance Journey».
 
 ---

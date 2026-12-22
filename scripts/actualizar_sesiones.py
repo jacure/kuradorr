@@ -13,6 +13,7 @@ respeta. Solo usa la librería estándar de Python.
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -56,14 +57,31 @@ def parse_feed(xml_bytes: bytes):
         }
 
 
+def leer_feed(intentos: int = 5, espera: int = 20) -> bytes:
+    """Descarga el feed. YouTube falla a ratos, así que reintenta con pausas crecientes."""
+    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (compatible; kuradorr-web/1.0)"})
+    for n in range(1, intentos + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                feed = r.read()
+            ET.fromstring(feed)  # a veces responde 200 con una página que no es el feed
+            return feed
+        except (OSError, ET.ParseError) as e:  # HTTPError y URLError son OSError
+            error = f"{type(e).__name__}: {e}"
+            print(f"Intento {n}/{intentos} fallido: {error}", flush=True)
+            if n < intentos:
+                time.sleep(espera * n)
+    # Aviso visible en el resumen de la ejecución de GitHub Actions
+    print(f"::error title=Sesiones no actualizadas::El feed de YouTube no responde ({error})")
+    raise SystemExit(1)
+
+
 def main() -> int:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     sesiones = data["sesiones"]
     by_id = {s.get("youtube"): s for s in sesiones}
 
-    req = urllib.request.Request(FEED, headers={"User-Agent": "kuradorr-web/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        feed = r.read()
+    feed = leer_feed()
 
     cambios = 0
     for nueva in parse_feed(feed):
